@@ -1,0 +1,19 @@
+# command for running komics assembly
+komics assemble --threads 12 SINC247_P SincPF_247P_1.fq.gz SincPF_247P_2.fq.gz &> Assembly.log &
+
+
+# convert komics assembled minicircles into a 1 line fasta file - needed for next programs 
+cat SincPF_247P.minicircles.fa | fasta1line.ss > SINC247P_1line.fa
+
+
+# commands for chopping all minicircles in half
+mkdir chop
+cd chop/
+cat ../SINC247P_1line.fa | chop_seqeuence.py 
+
+# run cap3 assembly to assemble fully circular contigs
+cap_batch.sh chop &> cap.log
+
+# extract fully circular minicircle and orient then to start at CSB1, change to all same direction & same orientation
+extract_and_orient_circle_minis.sh chop Orient_Circ_minis.fa &> extract.log
+

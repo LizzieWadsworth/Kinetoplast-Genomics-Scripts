@@ -1,0 +1,20 @@
+#!/bin/bash
+
+#reads a multi-line fasta file from stdin and prints out a single line version 
+
+#tr ' ' '_' |awk '/^>/&&NR>1{print "";}{ printf "%s",/^>/ ? $0" ":$0 }' | tr ' ' '\n' 
+
+#also works, more understandable, doesn't leave trailing _'s. 
+
+folderlist=$1
+
+while read foldername; do
+	fq1=$foldername/*1.fq.gz
+	fq2=$foldername/*2.fq.gz
+	cp $fq1 $foldername/$foldername'_1.fq.gz'
+	cp $fq2 $foldername/$foldername'_2.fq.gz'
+done < $folderlist
+
+
+
+

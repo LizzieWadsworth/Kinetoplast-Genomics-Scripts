@@ -1,0 +1,2 @@
+vsearch --cluster_fast KBoth.circ.minis.fa --id 0.95 --centroids Kboth_centroids.fa &> vsearch_clusterfast.log
+vsearch --usearch_global REL1_minis.fa --db Antat1.1_398_minis.fa --top_hits_only --id 0.95 --alnout REL1_v_Antat.aln.out --dbmatched Antat1.1_matched.fa --matched REL1_matched.fa --notmatched REL1_notmatched.fa --query_cov 0.9 --target_cov 0.9 &> vsearch_compare.log
